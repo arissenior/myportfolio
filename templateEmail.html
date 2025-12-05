@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau Contact - Portfolio</title>
+    <style>
+        /* Reset & Base */
+        body { margin: 0; padding: 0; background-color: #f1f5f9; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+        table { border-spacing: 0; width: 100%; }
+        td { padding: 0; }
+        img { border: 0; }
+        
+        /* Containers */
+        .wrapper { width: 100%; table-layout: fixed; background-color: #f1f5f9; padding-bottom: 40px; }
+        .main { background-color: #ffffff; margin: 0 auto; width: 100%; max-width: 600px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        
+        /* Header */
+        .header { background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%); padding: 30px 20px; text-align: center; }
+        .header h1 { color: #ffffff; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .header p { color: rgba(255, 255, 255, 0.9); margin: 5px 0 0 0; font-size: 14px; }
+        
+        /* Content */
+        .content { padding: 30px; }
+        .intro { font-size: 16px; color: #334155; margin-bottom: 25px; line-height: 1.5; }
+        
+        /* Info Cards */
+        .info-grid { width: 100%; margin-bottom: 25px; }
+        .info-row { padding-bottom: 12px; }
+        .label { color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; display: block; margin-bottom: 4px; }
+        .value { color: #0f172a; font-size: 16px; font-weight: 500; }
+        
+        /* Message Box */
+        .message-box { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-top: 10px; border-left: 4px solid #4f46e5; }
+        .message-content { color: #334155; font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+        
+        /* Button */
+        .btn-container { text-align: center; margin-top: 30px; margin-bottom: 10px; }
+        .btn { background-color: #4f46e5; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 15px; display: inline-block; box-shadow: 0 4px 6px rgba(79, 70, 229, 0.25); }
+        .btn:hover { background-color: #4338ca; }
+        
+        /* Footer */
+        .footer { text-align: center; padding: 20px; color: #94a3b8; font-size: 12px; }
+        .footer a { color: #64748b; text-decoration: none; }
+        
+        /* Mobile */
+        @media screen and (max-width: 600px) {
+            .content { padding: 20px; }
+            .header { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <br>
+        <div class="main">
+            <!-- HEADER -->
+            <div class="header">
+                <h1>🚀 Nouveau Lead !</h1>
+                <p>Portfolio Aristide NNA</p>
+            </div>
+            
+            <!-- CONTENT -->
+            <div class="content">
+                <p class="intro">
+                    Bonjour Aristide,<br>
+                    Quelqu'un souhaite entrer en contact avec vous via votre site web. Voici les détails :
+                </p>
+                
+                <!-- DETAILS GRID -->
+                <table class="info-grid">
+                    <tr>
+                        <td width="50%" class="info-row">
+                            <span class="label">Expéditeur</span>
+                            <div class="value">{{from_name}}</div>
+                        </td>
+                        <td width="50%" class="info-row">
+                            <span class="label">Email</span>
+                            <div class="value"><a href="mailto:{{from_email}}" style="color:#4f46e5; text-decoration:none;">{{from_email}}</a></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding-top: 15px;">
+                            <span class="label">Sujet du message</span>
+                            <div class="value">{{subject}}</div>
+                        </td>
+                    </tr>
+                </table>
+                
+                <!-- MESSAGE CONTENT -->
+                <div class="message-box">
+                    <span class="label" style="margin-bottom: 10px;">Message :</span>
+                    <div class="message-content">{{message}}</div>
+                </div>
+                
+                <!-- ACTION BUTTON -->
+                <div class="btn-container">
+                    <a href="mailto:{{from_email}}?subject=RE: {{subject}}" class="btn">
+                        Répondre maintenant
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>Cet email a été envoyé automatiquement depuis aristidenna.dev</p>
+            <p>&copy; 2025 Aristide NNA. Tous droits réservés.</p>
+        </div>
+    </div>
+</body>
+</html>
